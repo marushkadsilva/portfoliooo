@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marushka Dsilva — AI/ML Engineer</title>
+<meta name="description" content="Marushka Rachelle Dsilva — AI/ML Engineer building RAG systems, LLM applications, and multi-agent pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0E1420;
+    --bg-soft: #131A28;
+    --surface: #171F30;
+    --surface-hi: #1D2740;
+    --border: #2A3550;
+    --text: #E9ECF3;
+    --text-dim: #9AA4BC;
+    --text-faint: #5D6885;
+    --mint: #7FE0C4;
+    --mint-dim: #4E9784;
+    --amber: #F2B84B;
+    --radius: 10px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{margin:0; padding:0; box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  ::selection{background:var(--mint); color:var(--bg);}
+
+  :focus-visible{
+    outline:2px solid var(--mint);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(14,20,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:1080px;
+    margin:0 auto;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-size:0.95rem;
+    color:var(--mint);
+    letter-spacing:0.02em;
+  }
+  .logo span{color:var(--text-faint);}
+  .nav-links{
+    display:flex;
+    gap:32px;
+    font-family:var(--mono);
+    font-size:0.85rem;
+    color:var(--text-dim);
+  }
+  .nav-links a{
+    position:relative;
+    padding:4px 0;
+    transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--mint);
+    transition:width 0.25s;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-toggle{
+    display:none;
+    background:none;
+    border:1px solid var(--border);
+    color:var(--text);
+    width:38px; height:38px;
+    border-radius:8px;
+    font-size:1.1rem;
+    cursor:pointer;
+  }
+
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed;
+      top:60px; right:32px;
+      flex-direction:column;
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:16px 24px;
+      gap:16px;
+      display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:80px;
+    overflow:hidden;
+  }
+  .hero-graphic{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity:0.9;
+  }
+  .hero-content{
+    position:relative;
+    z-index:1;
+    max-width:680px;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--mint);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--mint);
+    box-shadow:0 0 0 4px rgba(127,224,196,0.15);
+  }
+  h1{
+    font-family:var(--display);
+    font-size:clamp(2.4rem, 5.5vw, 4rem);
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin-bottom:20px;
+  }
+  h1 .accent{color:var(--mint);}
+  .hero-desc{
+    font-size:1.05rem;
+    color:var(--text-dim);
+    max-width:540px;
+    margin-bottom:32px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    padding:13px 24px;
+    border-radius:8px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:all 0.2s;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--mint);
+    color:var(--bg);
+    font-weight:500;
+  }
+  .btn-primary:hover{
+    background:#8FEAD1;
+    transform:translateY(-1px);
+  }
+  .btn-ghost{
+    border:1px solid var(--border);
+    color:var(--text);
+  }
+  .btn-ghost:hover{
+    border-color:var(--mint-dim);
+    color:var(--mint);
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{
+    padding:110px 0;
+    border-top:1px solid var(--border);
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:52px;
+  }
+  .section-tag{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--text-faint);
+    white-space:nowrap;
+  }
+  .section-title{
+    font-family:var(--display);
+    font-size:clamp(1.6rem, 3vw, 2.2rem);
+    font-weight:600;
+  }
+  .section-line{
+    flex:1;
+    height:1px;
+    background:var(--border);
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px;
+  }
+  .exp-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .exp-role{
+    font-family:var(--display);
+    font-size:1.25rem;
+    font-weight:600;
+  }
+  .exp-period{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--mint);
+  }
+  .exp-org{
+    color:var(--text-dim);
+    margin-bottom:20px;
+    font-size:0.95rem;
+  }
+  .exp-list{
+    list-style:none;
+    display:grid;
+    gap:12px;
+  }
+  .exp-list li{
+    display:flex;
+    gap:12px;
+    color:var(--text-dim);
+    font-size:0.95rem;
+  }
+  .exp-list li::before{
+    content:'→';
+    color:var(--mint-dim);
+    flex-shrink:0;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:20px;
+  }
+  .proj-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    transition:border-color 0.25s, transform 0.25s;
+  }
+  .proj-card:hover{
+    border-color:var(--mint-dim);
+    transform:translateY(-3px);
+  }
+  .proj-date{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--text-faint);
+    margin-bottom:14px;
+  }
+  .proj-title{
+    font-family:var(--display);
+    font-size:1.15rem;
+    font-weight:600;
+    margin-bottom:12px;
+  }
+  .proj-desc{
+    color:var(--text-dim);
+    font-size:0.92rem;
+    margin-bottom:20px;
+    flex-grow:1;
+  }
+  .proj-desc li{margin-bottom:6px; margin-left:1em;}
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tag{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--mint);
+    background:rgba(127,224,196,0.08);
+    border:1px solid rgba(127,224,196,0.2);
+    padding:4px 10px;
+    border-radius:20px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-clusters{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:24px;
+  }
+  .cluster{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px;
+  }
+  .cluster-label{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--amber);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:16px;
+  }
+  .cluster-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .cluster-tags span{
+    font-size:0.85rem;
+    color:var(--text);
+    background:var(--surface-hi);
+    padding:6px 12px;
+    border-radius:6px;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .timeline{
+    position:relative;
+    padding-left:28px;
+    border-left:1px solid var(--border);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:36px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-33px;
+    top:4px;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--mint);
+  }
+  .tl-period{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--mint);
+    margin-bottom:4px;
+  }
+  .tl-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.05rem;
+    margin-bottom:2px;
+  }
+  .tl-org{
+    color:var(--text-dim);
+    font-size:0.9rem;
+  }
+  .tl-score{
+    color:var(--text-faint);
+    font-size:0.85rem;
+    font-family:var(--mono);
+  }
+
+  /* ---------- CERTS ---------- */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:12px;
+  }
+  .cert-item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:16px 18px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-size:0.9rem;
+    color:var(--text-dim);
+  }
+  .cert-item::before{
+    content:'◆';
+    color:var(--amber);
+    font-size:0.7rem;
+    margin-top:4px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-section{
+    text-align:center;
+    padding:120px 0 80px;
+  }
+  .contact-section .section-head{justify-content:center;}
+  .contact-title{
+    font-family:var(--display);
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    font-weight:600;
+    margin-bottom:16px;
+  }
+  .contact-desc{
+    color:var(--text-dim);
+    max-width:480px;
+    margin:0 auto 36px;
+  }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  footer{
+    text-align:center;
+    padding:32px 0;
+    color:var(--text-faint);
+    font-family:var(--mono);
+    font-size:0.78rem;
+    border-top:1px solid var(--border);
+  }
+
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    nav{padding:16px 20px;}
+    section{padding:70px 0;}
+    .exp-card, .proj-card{padding:22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">marushka<span>.dsilva</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" style="border-top:none;">
+  <svg class="hero-graphic" id="heroSvg" viewBox="0 0 1080 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="eyebrow">query → retrieve → generate</div>
+      <h1>Marushka Dsilva<br>builds systems that <span class="accent">retrieve, reason, and respond.</span></h1>
+      <p class="hero-desc">AI/ML engineer and Computer Science graduate (AIML) working across RAG pipelines, LLM applications, and multi-agent systems — from vector search to production APIs.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">01 / role</span>
+      <span class="section-title">Experience</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="exp-card reveal">
+      <div class="exp-top">
+        <span class="exp-role">AIML Intern</span>
+        <span class="exp-period">Feb 2026 – May 2026</span>
+      </div>
+      <div class="exp-org">Zenshastra Software Services Pvt Ltd</div>
+      <ul class="exp-list">
+        <li>Developed Flask REST APIs, integrated SQLite, and tested endpoints using Postman.</li>
+        <li>Built ML pipelines (TF-IDF, preprocessing, K-Fold) and fine-tuned BERT models using Hugging Face with PEFT techniques.</li>
+        <li>Designed LLM-based applications using LangChain and the Gemini API for context-aware response generation.</li>
+        <li>Implemented end-to-end RAG systems with ChromaDB, FAISS/Qdrant, semantic chunking, and similarity-based retrieval.</li>
+        <li>Applied query optimization and evaluation frameworks to improve retrieval accuracy and response quality.</li>
+        <li>Developed prompt engineering solutions, explored explainable AI for model interpretability, and collaborated using Git/GitHub.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">02 / build</span>
+      <span class="section-title">Projects</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card reveal">
+        <div class="proj-date">April 2026</div>
+        <div class="proj-title">AI-Powered Treasury Management System</div>
+        <ul class="proj-desc">
+          <li>Multi-agent system for cash analysis, risk evaluation, and mutual fund recommendations.</li>
+          <li>Secure investment insights with session management and guardrails.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">LangGraph</span>
+          <span class="tag">Groq API</span>
+          <span class="tag">Streamlit</span>
+          <span class="tag">SQLite</span>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-date">March 2025</div>
+        <div class="proj-title">Automated Exam Proctoring via Gaze Behaviour Analysis</div>
+        <ul class="proj-desc">
+          <li>Computer vision system for gaze and head-movement tracking during online exams.</li>
+          <li>Real-time behavioral analysis to flag suspicious activity with improved accuracy.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Computer Vision</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-date">Project</div>
+        <div class="proj-title">Text-to-Image Generator</div>
+        <ul class="proj-desc">
+          <li>Generative AI application producing images from text prompts using deep learning models.</li>
+          <li>Simple interface for prompt input and image generation/visualization.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Generative AI</span>
+          <span class="tag">Deep Learning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">03 / stack</span>
+      <span class="section-title">Skills</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="skill-clusters">
+      <div class="cluster reveal">
+        <div class="cluster-label">Languages</div>
+        <div class="cluster-tags">
+          <span>Python</span><span>C</span><span>C++</span><span>HTML</span><span>CSS</span>
+        </div>
+      </div>
+      <div class="cluster reveal">
+        <div class="cluster-label">Frameworks / Tools</div>
+        <div class="cluster-tags">
+          <span>Flask</span><span>LangChain</span><span>Hugging Face</span><span>Postman</span>
+        </div>
+      </div>
+      <div class="cluster reveal">
+        <div class="cluster-label">Databases</div>
+        <div class="cluster-tags">
+          <span>SQLite</span><span>ChromaDB</span><span>FAISS</span><span>Qdrant</span>
+        </div>
+      </div>
+      <div class="cluster reveal">
+        <div class="cluster-label">Core Concepts</div>
+        <div class="cluster-tags">
+          <span>OOP</span><span>Computer Networks</span><span>Operating Systems</span><span>REST APIs</span><span>Debugging</span><span>Unit Testing</span><span>Data Structures</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">04 / path</span>
+      <span class="section-title">Education</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-period">2022 – 2026</div>
+        <div class="tl-title">B.E. in Computer Science (AI &amp; Machine Learning)</div>
+        <div class="tl-org">Mangalore Institute of Technology &amp; Engineering</div>
+        <div class="tl-score">CGPA: 8.3</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2020 – 2022</div>
+        <div class="tl-title">Pre-University — Science</div>
+        <div class="tl-org">Viveka Pre University College, Kota</div>
+        <div class="tl-score">92.33%</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2019 – 2020</div>
+        <div class="tl-title">Secondary School (10th)</div>
+        <div class="tl-org">SMS English Medium School, Brahmavar</div>
+        <div class="tl-score">84%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">05 / proof</span>
+      <span class="section-title">Certifications</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-item reveal">AIML for Geodata Analysis</div>
+      <div class="cert-item reveal">Machine Learning Onramp</div>
+      <div class="cert-item reveal">AI for Students: Build Your Own Generative AI Model</div>
+      <div class="cert-item reveal">Learn Python: The Complete Python Programming Course</div>
+      <div class="cert-item reveal">HTML Web Development Crash Course</div>
+      <div class="cert-item reveal">Introduction to AI-powered Automation</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-tag">06 / connect</span>
+      <span class="section-title">Contact</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="reveal">
+      <div class="contact-title">Let's build something.</div>
+      <p class="contact-desc">Open to AI/ML engineering roles and collaborations on RAG systems, LLM applications, and agent pipelines.</p>
+      <div class="contact-links">
+        <a href="mailto:marushkarachelledsilva@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="https://github.com/marushkadsilva-zen" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+        <a href="https://linkedin.com/in/marushka-rachelle-dsilva" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Marushka Rachelle Dsilva — Built with HTML, CSS &amp; a bit of vector search.
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+  if (reduceMotion) {
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => observer.observe(el));
+  }
+
+  // Hero signature graphic: a vector-space / similarity-search visualization.
+  // Nodes = documents in embedding space; the highlighted node "queries" its
+  // nearest neighbors, echoing the RAG retrieval work described in the hero.
+  (function () {
+    const svg = document.getElementById('heroSvg');
+    const NS = 'http://www.w3.org/2000/svg';
+    const W = 1080, H = 720;
+    const nodeCount = 34;
+    const nodes = [];
+
+    for (let i = 0; i < nodeCount; i++) {
+      nodes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 2 + Math.random() * 2.4
+      });
+    }
+
+    // Query node, biased toward the right/lower area away from text
+    const query = { x: W * 0.74, y: H * 0.42 };
+
+    function dist(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    // Find nearest neighbors of query
+    const withDist = nodes.map(n => ({ n, d: dist(n, query) })).sort((a, b) => a.d - b.d);
+    const neighbors = withDist.slice(0, 5);
+
+    // Draw faint connective lines between nearby nodes (ambient network)
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const d = dist(nodes[i], nodes[j]);
+        if (d < 110 && Math.random() > 0.55) {
+          const line = document.createElementNS(NS, 'line');
+          line.setAttribute('x1', nodes[i].x);
+          line.setAttribute('y1', nodes[i].y);
+          line.setAttribute('x2', nodes[j].x);
+          line.setAttribute('y2', nodes[j].y);
+          line.setAttribute('stroke', '#2A3550');
+          line.setAttribute('stroke-width', '1');
+          line.setAttribute('opacity', '0.5');
+          svg.appendChild(line);
+        }
+      }
+    }
+
+    // Query lines to nearest neighbors (the "retrieval" moment)
+    neighbors.forEach((nb, idx) => {
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', query.x);
+      line.setAttribute('y1', query.y);
+      line.setAttribute('x2', nb.n.x);
+      line.setAttribute('y2', nb.n.y);
+      line.setAttribute('stroke', '#7FE0C4');
+      line.setAttribute('stroke-width', '1.2');
+      line.setAttribute('opacity', '0');
+      if (!reduceMotion) {
+        const anim = document.createElementNS(NS, 'animate');
+        anim.setAttribute('attributeName', 'opacity');
+        anim.setAttribute('values', '0;0.55;0');
+        anim.setAttribute('dur', '3.2s');
+        anim.setAttribute('begin', (idx * 0.35) + 's');
+        anim.setAttribute('repeatCount', 'indefinite');
+        line.appendChild(anim);
+      } else {
+        line.setAttribute('opacity', '0.4');
+      }
+      svg.appendChild(line);
+    });
+
+    // Ambient nodes
+    nodes.forEach(n => {
+      const circle = document.createElementNS(NS, 'circle');
+      circle.setAttribute('cx', n.x);
+      circle.setAttribute('cy', n.y);
+      circle.setAttribute('r', n.r);
+      circle.setAttribute('fill', '#3A4568');
+      svg.appendChild(circle);
+    });
+
+    // Highlight neighbor nodes
+    neighbors.forEach(({ n }) => {
+      const circle = document.createElementNS(NS, 'circle');
+      circle.setAttribute('cx', n.x);
+      circle.setAttribute('cy', n.y);
+      circle.setAttribute('r', n.r + 1.5);
+      circle.setAttribute('fill', '#7FE0C4');
+      circle.setAttribute('opacity', '0.85');
+      svg.appendChild(circle);
+    });
+
+    // Query node itself, pulsing
+    const qCircle = document.createElementNS(NS, 'circle');
+    qCircle.setAttribute('cx', query.x);
+    qCircle.setAttribute('cy', query.y);
+    qCircle.setAttribute('r', 5);
+    qCircle.setAttribute('fill', '#F2B84B');
+    svg.appendChild(qCircle);
+
+    const qRing = document.createElementNS(NS, 'circle');
+    qRing.setAttribute('cx', query.x);
+    qRing.setAttribute('cy', query.y);
+    qRing.setAttribute('r', 5);
+    qRing.setAttribute('fill', 'none');
+    qRing.setAttribute('stroke', '#F2B84B');
+    qRing.setAttribute('stroke-width', '1.5');
+    if (!reduceMotion) {
+      const rAnim = document.createElementNS(NS, 'animate');
+      rAnim.setAttribute('attributeName', 'r');
+      rAnim.setAttribute('values', '5;22;5');
+      rAnim.setAttribute('dur', '3.2s');
+      rAnim.setAttribute('repeatCount', 'indefinite');
+      const oAnim = document.createElementNS(NS, 'animate');
+      oAnim.setAttribute('attributeName', 'opacity');
+      oAnim.setAttribute('values', '0.8;0;0.8');
+      oAnim.setAttribute('dur', '3.2s');
+      oAnim.setAttribute('repeatCount', 'indefinite');
+      qRing.appendChild(rAnim);
+      qRing.appendChild(oAnim);
+    }
+    svg.appendChild(qRing);
+
+    // Fade the whole graphic toward the left where text sits
+    const defs = document.createElementNS(NS, 'defs');
+    const grad = document.createElementNS(NS, 'linearGradient');
+    grad.setAttribute('id', 'fadeMask');
+    grad.setAttribute('x1', '0%'); grad.setAttribute('x2', '100%');
+    const stop1 = document.createElementNS(NS, 'stop');
+    stop1.setAttribute('offset', '0%'); stop1.setAttribute('stop-color', 'white'); stop1.setAttribute('stop-opacity', '0');
+    const stop2 = document.createElementNS(NS, 'stop');
+    stop2.setAttribute('offset', '55%'); stop2.setAttribute('stop-color', 'white'); stop2.setAttribute('stop-opacity', '1');
+    grad.appendChild(stop1); grad.appendChild(stop2);
+    defs.appendChild(grad);
+
+    const mask = document.createElementNS(NS, 'mask');
+    mask.setAttribute('id', 'fadeMaskRect');
+    const maskRect = document.createElementNS(NS, 'rect');
+    maskRect.setAttribute('width', W); maskRect.setAttribute('height', H);
+    maskRect.setAttribute('fill', 'url(#fadeMask)');
+    mask.appendChild(maskRect);
+    defs.appendChild(mask);
+    svg.insertBefore(defs, svg.firstChild);
+    svg.setAttribute('mask', 'url(#fadeMaskRect)');
+  })();
+</script>
+
+</body>
+</html>
